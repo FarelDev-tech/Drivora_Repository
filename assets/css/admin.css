@@ -1,0 +1,568 @@
+/* ============================================================
+   DRIVORA - Admin Stylesheet
+   Version: 1.0.0
+   ============================================================ */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Sidebar styling */
+.admin-sidebar {
+    width: 280px;
+    background-color: #ffffff;
+    border-right: 1px solid var(--dv-neutral-100);
+    padding: 24px 16px 16px 16px; /* Dikembalikan ke 24px agar seimbang */
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Merapatkan jarak gap vertikal antar-menu */
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.admin-sidebar-header {
+    padding: 0 8px 8px 8px; /* Merapatkan padding bawah profil */
+    border-bottom: 1px solid var(--dv-neutral-100);
+    margin-bottom: 8px; /* Merapatkan margin bawah profil */
+}
+
+.admin-profile-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-full);
+    background-color: var(--dv-primary-50);
+    color: var(--dv-primary-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    border: 2px solid var(--dv-primary-100);
+}
+
+.admin-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--dv-neutral-900);
+}
+
+.admin-role {
+    font-size: 11px;
+    color: var(--dv-neutral-400);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+/* Sidebar menu items matching Referensi Kelola Kendaraan */
+.admin-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    color: var(--dv-neutral-700);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all var(--transition-fast);
+    border: 1px solid #f1f5f9;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.admin-menu-item:hover {
+    color: var(--dv-primary-500);
+    border-color: var(--dv-primary-100);
+    background-color: var(--dv-primary-50);
+}
+
+.admin-menu-item.active {
+    background-color: var(--dv-primary-500);
+    color: #ffffff;
+    border-color: var(--dv-primary-500);
+}
+
+.admin-menu-item.active i {
+    color: #ffffff !important;
+}
+
+/* Main Content Area */
+.admin-content {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.admin-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.admin-page-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-page-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dv-neutral-900);
+    margin: 0;
+}
+
+.admin-page-subtitle {
+    font-size: 14px;
+    color: var(--dv-neutral-500);
+}
+
+/* Stats Cards (ilovepdf clean flat style) */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Diperkecil min-width agar lebih fleksibel */
+    gap: 16px; /* Diperkecil dari 24px agar hemat ruang horizontal */
+    margin-bottom: 32px; /* Diperkecil dari 40px */
+}
+
+.admin-stat-card {
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 16px 20px; /* Diperkecil dari 24px agar bagian dalam card lebih luas */
+    border: 1px solid var(--dv-neutral-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px; /* Jarak aman antara teks dan ikon */
+    transition: all var(--transition-fast);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.05);
+    border-color: var(--dv-primary-200);
+}
+
+.admin-stat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0; /* Mengizinkan penyusutan teks agar tidak meluber */
+    flex: 1;
+}
+
+.admin-stat-label {
+    font-size: 11px; /* Diperkecil sedikit dari 12px */
+    color: var(--dv-neutral-400);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.admin-stat-value {
+    font-size: 18px; /* Disesuaikan ke 18px agar nominal panjang seperti Rp 5.900.000 tampil penuh tanpa terpotong */
+    font-weight: 700;
+    color: var(--dv-neutral-900);
+    letter-spacing: -0.01em;
+    /* Dihapus white-space nowrap dan text-overflow ellipsis agar tidak memicu tanda titik-titik (...) */
+}
+
+.admin-stat-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0; /* Mencegah ikon menyusut saat kolom sempit */
+}
+
+.admin-stat-icon-box.primary {
+    background-color: var(--dv-primary-50);
+    color: var(--dv-primary-500);
+}
+
+.admin-stat-icon-box.success {
+    background-color: var(--dv-secondary-50);
+    color: var(--dv-secondary-500);
+}
+
+.admin-stat-icon-box.warning {
+    background-color: var(--dv-warninglight);
+    color: var(--dv-warning);
+}
+
+.admin-stat-icon-box.danger {
+    background-color: var(--dv-dangerlight);
+    color: var(--dv-danger);
+}
+
+/* Card Panels (ilovepdf clean visual style) */
+.admin-panel {
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--dv-neutral-100);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.02);
+    overflow: hidden;
+    margin-bottom: 32px;
+}
+
+.admin-panel-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--dv-neutral-100);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-panel-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dv-neutral-900);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-panel-body {
+    padding: 24px;
+}
+
+/* Table Design (ilovepdf style: clean, high contrast) */
+.admin-table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th {
+    background-color: #f8fafc;
+    padding: 16px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dv-neutral-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--dv-neutral-100);
+}
+
+.admin-table td {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--dv-neutral-800);
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tr:hover td {
+    background-color: #f8fafc;
+}
+
+.admin-table-thumbnail {
+    width: 80px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    border: 1px solid var(--dv-neutral-100);
+    background-color: #f8fafc;
+}
+
+/* Badges */
+.admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.admin-badge-pending {
+    background-color: var(--dv-warninglight);
+    color: #b45309;
+}
+
+.admin-badge-approved {
+    background-color: var(--dv-primary-50);
+    color: var(--dv-primary-700);
+}
+
+.admin-badge-active {
+    background-color: var(--dv-primary-50);
+    color: var(--dv-primary-700);
+}
+
+.admin-badge-completed {
+    background-color: var(--dv-secondary-50);
+    color: #15803d;
+}
+
+.admin-badge-cancelled {
+    background-color: var(--dv-dangerlight);
+    color: #b91c1c;
+}
+
+/* Action Buttons */
+.admin-action-btn-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--dv-neutral-100);
+    background-color: #ffffff;
+    color: var(--dv-neutral-600);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.admin-action-btn:hover {
+    color: var(--dv-primary-500);
+    border-color: var(--dv-primary-200);
+    background-color: var(--dv-primary-50);
+}
+
+.admin-action-btn.delete:hover {
+    color: var(--dv-danger);
+    border-color: var(--dv-dangerlight);
+    background-color: var(--dv-dangerlight);
+}
+
+/* ilovepdf flat forms / upload areas */
+.ilovepdf-upload-box {
+    border: 2px dashed var(--dv-primary-300);
+    background-color: var(--dv-primary-50);
+    border-radius: var(--radius-lg);
+    padding: 40px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.ilovepdf-upload-box:hover {
+    border-color: var(--dv-primary-500);
+    background-color: #e0f2fe;
+}
+
+.ilovepdf-upload-icon {
+    font-size: 40px;
+    color: var(--dv-primary-500);
+}
+
+.ilovepdf-upload-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dv-neutral-800);
+}
+
+.ilovepdf-upload-desc {
+    font-size: 12px;
+    color: var(--dv-neutral-400);
+}
+
+/* Modal styling (ilovepdf clean flat modals) */
+.ilovepdf-modal {
+    border-radius: var(--radius-xl);
+    border: none;
+    box-shadow: var(--shadow-xl);
+}
+
+.ilovepdf-modal-header {
+    border-bottom: 1px solid var(--dv-neutral-100);
+    padding: 20px 24px;
+}
+
+.ilovepdf-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dv-neutral-900);
+}
+
+.ilovepdf-modal-body {
+    padding: 24px;
+}
+
+.ilovepdf-modal-footer {
+    border-top: 1px solid var(--dv-neutral-100);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Forms */
+.ilovepdf-form-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dv-neutral-700);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.ilovepdf-form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--dv-neutral-200);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+}
+
+.ilovepdf-form-control:focus {
+    outline: none;
+    border-color: var(--dv-primary-500);
+    box-shadow: 0 0 0 4px var(--dv-primary-100);
+}
+
+/* Empty State styling */
+.admin-empty-state {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--dv-neutral-400);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.admin-empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background-color: var(--dv-neutral-100);
+    color: var(--dv-neutral-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.admin-empty-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dv-neutral-700);
+}
+
+.admin-empty-desc {
+    font-size: 14px;
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   Admin Pagination Styles (Neutral & Outside Container)
+   ============================================================ */
+.admin-pagination-footer-outside {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.admin-pagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+.admin-page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    border: 1px solid var(--dv-neutral-200);
+}
+
+/* Inactive button style (neutral light background, border, dark text) */
+.admin-page-link.inactive {
+    background-color: #ffffff;
+    color: var(--dv-neutral-700);
+    border-color: var(--dv-neutral-200);
+}
+
+.admin-page-link.inactive:hover {
+    background-color: var(--dv-neutral-50);
+    color: var(--dv-neutral-900);
+    border-color: var(--dv-neutral-300);
+}
+
+/* Active button style (neutral dark background, white text) */
+.admin-page-link.active {
+    background-color: var(--dv-neutral-900);
+    color: var(--dv-neutral-50);
+    border-color: var(--dv-neutral-900);
+}
+
+/* Disabled button style */
+.admin-page-link.disabled {
+    background-color: var(--dv-neutral-50);
+    color: var(--dv-neutral-300);
+    border-color: var(--dv-neutral-200);
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.admin-pagination-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--dv-neutral-400);
+    font-weight: 700;
+    font-size: 13px;
+}
